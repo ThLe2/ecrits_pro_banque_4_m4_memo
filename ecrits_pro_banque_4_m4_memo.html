@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supprimer les erreurs de syntaxe</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+td{vertical-align:top}td:first-child{min-width:120px}@media(max-width:640px){td:first-child{min-width:0}.carte table{display:block;overflow-x:auto;max-width:100%}}</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">Écrits professionnels 4 · banque <span>/</span> Module 4</div><h1>Supprimer les erreurs de syntaxe</h1><p class="sous">Fiche mémo — Le sujet sous-entendu, la construction des verbes, l'interrogation indirecte, les pronoms relatifs</p>
+</div></header>
+<div class="wrap">
+<a class="dl" href="ecrits_pro_banque_4_M4_Fiche_memo.pdf" download>⬇ Télécharger la fiche mémo (PDF)</a>
+<h2><span class="num">1 ·</span>Le sujet sous-entendu doit être celui de la phrase</h2>
+<div class="carte">
+<p>Un participe présent, un gérondif, un infinitif ou un adjectif placé en tête de phrase n'a pas de sujet exprimé. Son sujet est <b>celui du verbe principal</b>. Si ce n'est pas le cas, la phrase dit autre chose que ce que vous pensez.</p>
+<table><thead><tr><th>Phrase fautive</th><th>Ce qu'elle dit vraiment</th><th>Phrase correcte</th></tr></thead><tbody><tr><td>Espérant vous accueillir prochainement, veuillez recevoir…</td><td>c'est le client qui espère s'accueillir</td><td>Espérant vous accueillir prochainement, <b>je</b> vous prie de recevoir…</td></tr><tr><td>Après avoir signé l'offre, je débloquerai les fonds.</td><td>c'est le conseiller qui signe</td><td>Après avoir signé l'offre, <b>vous</b> recevrez les fonds sous huit jours. · Après que <b>vous aurez</b> signé l'offre, je débloquerai…</td></tr><tr><td>Absente cette semaine, votre dossier sera étudié lundi.</td><td>c'est le dossier qui est absent</td><td>Absente cette semaine, <b>j'étudierai</b> votre dossier lundi.</td></tr><tr><td>En activant les alertes, elles vous informeront de chaque opération.</td><td>ce sont les alertes qui s'activent elles-mêmes</td><td>En activant les alertes, <b>vous serez informé</b> de chaque opération.</td></tr><tr><td>Afin de mieux connaître votre projet, un questionnaire vous est adressé.</td><td>c'est le questionnaire qui veut connaître le projet</td><td>Afin de mieux connaître votre projet, <b>nous vous adressons</b> un questionnaire.</td></tr></tbody></table>
+<div class="enc ci"><span class="t">LE TEST</span>Posez la question « qui ? » au participe, au gérondif ou à l'infinitif de tête : qui espère ? qui paie ? qui est absent ? La réponse doit être le sujet du verbe qui suit la virgule.</div>
+</div>
+<h2><span class="num">2 ·</span>La construction des verbes et des locutions</h2>
+<div class="carte">
+<p>Chaque verbe a sa construction : avec ou sans préposition, avec « à » ou avec « de ». Une préposition de trop, ou la mauvaise, suffit à rendre la phrase fautive.</p>
+<table><thead><tr><th>À éviter</th><th>À écrire</th><th>La règle</th></tr></thead><tbody><tr><td>pallier à un inconvénient</td><td><b>pallier</b> un inconvénient</td><td>Pallier se construit sans « à ».</td></tr><tr><td>je vous serais gré de…</td><td>je vous <b>saurais</b> gré de… · je vous <b>serais reconnaissant</b> de…</td><td>On <b>sait</b> gré à quelqu'un ; on <b>est</b> reconnaissant.</td></tr><tr><td>dû à la grève, le colis arrivera lundi · nous fermons dû à l'inventaire</td><td><b>en raison de</b> la grève · <b>à cause de</b> l'inventaire</td><td>« Dû à » en tête ou au sens de « à cause de » est incorrect. Après être, il est correct : ces résultats sont <b>dus à</b> son assiduité.</td></tr><tr><td>je me rappelle de votre appel</td><td>je me <b>rappelle</b> votre appel · je me <b>souviens de</b> votre appel</td><td>On se rappelle quelque chose ; on se souvient de quelque chose.</td></tr><tr><td>nous avons pris connaissance et répondu à votre demande</td><td>nous avons pris connaissance <b>de</b> votre demande et <b>y</b> avons répondu</td><td>Deux verbes coordonnés de constructions différentes ne partagent pas un même complément.</td></tr></tbody></table>
+
+</div>
+<h2><span class="num">3 ·</span>L'interrogation indirecte</h2>
+<div class="carte">
+<p>Une interrogation indirecte est une question rapportée dans une phrase déclarative : elle se termine par un <b>point</b>. Il n'y a donc <b>ni inversion du sujet</b>, ni « est-ce que », ni point d'interrogation.</p>
+<table><thead><tr><th>Interrogation directe</th><th>Interrogation indirecte correcte</th><th>À éviter</th></tr></thead><tbody><tr><td>Quel article souhaitez-vous commander ?</td><td>Merci de me préciser quel article <b>vous souhaitez</b> commander.</td><td>…quel article souhaitez-vous commander.</td></tr><tr><td>Quand le client souhaite-t-il souscrire ?</td><td>Je me demande quand <b>le client souhaite</b> souscrire.</td><td>…quand le client souhaite-t-il souscrire.</td></tr><tr><td>Qu'est-ce que vous désirez ?</td><td>Indiquez-moi <b>ce que</b> vous désirez.</td><td>…qu'est-ce que vous désirez.</td></tr><tr><td>Est-ce que le colis est arrivé ?</td><td>Je vous demande <b>si</b> le colis est arrivé.</td><td>…est-ce que le colis est arrivé.</td></tr></tbody></table>
+<div class="enc al"><span class="t">LA RÈGLE</span>Point d'interrogation : on inverse. Point final : on n'inverse pas. « Qu'est-ce que » devient « ce que », « est-ce que » devient « si ».</div>
+</div>
+<h2><span class="num">4 ·</span>Les pronoms relatifs</h2>
+<div class="carte">
+<p>Le pronom relatif reprend la construction du verbe qui suit : <b>que</b> pour un COD, <b>dont</b> pour un complément introduit par « de », <b>auquel, à laquelle</b> pour un complément introduit par « à ».</p>
+<table><thead><tr><th>Verbe</th><th>Phrase fautive</th><th>Phrase correcte</th></tr></thead><tbody><tr><td>bénéficier <b>de</b></td><td>le service que vous bénéficiez</td><td>le service <b>dont</b> vous bénéficiez</td></tr><tr><td>avoir besoin <b>de</b></td><td>les documents que vous avez besoin</td><td>les documents <b>dont</b> vous avez besoin</td></tr><tr><td>parler <b>de</b></td><td>c'est de ce contrat dont je vous parle</td><td>c'est de ce contrat <b>que</b> je vous parle · c'est le contrat <b>dont</b> je vous parle</td></tr><tr><td>répondre <b>à</b></td><td>la question que je n'ai pas pu répondre</td><td>la question <b>à laquelle</b> je n'ai pas pu répondre</td></tr><tr><td>se souvenir <b>de</b></td><td>tout ce que vous vous souvenez</td><td>tout <b>ce dont</b> vous vous souvenez</td></tr></tbody></table>
+<div class="enc ci"><span class="t">LE PIÈGE DU DOUBLE « DE »</span>« C'est de cela <b>dont</b> il s'agit » répète la préposition (de… dont). On écrit : c'est de cela <b>qu'</b>il s'agit, ou c'est ce <b>dont</b> il s'agit.</div>
+</div>
+<h2><span class="num">5 ·</span>À retenir</h2>
+<div class="carte"><ol class="q"><li>Participe, gérondif, infinitif ou adjectif en tête : son sujet doit être celui du verbe principal. Posez la question « qui ? ».</li><li>Pallier quelque chose, savoir gré, être reconnaissant, en raison de : chaque verbe garde sa construction.</li><li>Interrogation indirecte : point final, sans inversion ni « est-ce que » ; « ce que » et « si ».</li><li>Dont remplace un complément en « de » : le service dont vous bénéficiez. Jamais « c'est de cela dont ».</li></ol></div>
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
